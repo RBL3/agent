@@ -1,0 +1,23 @@
+[project]
+name = "01-day"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "berlin", email = "1449822833@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "google-search-results>=2.4.2",
+    "openai>=3.62.2",
+]
+
+[project.scripts]
+01-day = "_01_day:main"
+
+[tool.uv.build-backend]
+module-name = "_01_day"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
