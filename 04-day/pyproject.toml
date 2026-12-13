@@ -1,0 +1,25 @@
+[project]
+name = "04-day"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "berlin", email = "1449822833@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "autogen-agentchat>=0.7.5",
+    "autogen-ext>=0.7.5",
+    "openai>=3.68.0",
+    "tiktoken>=0.14.0",
+]
+
+[project.scripts]
+04-day = "_04_day:main"
+
+[tool.uv.build-backend]
+module-name = "_04_day"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
