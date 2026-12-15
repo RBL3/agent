@@ -21,7 +21,7 @@ class HelloAgentsLLM:
         timeout: int | None = None,
         **kwargs,
     ):
-        self.model = model or os.getenv("LLM_MODEL_ID")
+        self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout = timeout or int(os.getenv("LLM_TIMEOUT", "60"))
@@ -142,7 +142,7 @@ class HelloAgentsLLM:
                 api_key or os.getenv("DEEPSEEK_API_KEY") or os.getenv("LLM_API_KEY")
             )
             resolved_base_url = (
-                base_url or os.getenv("LLM_BASE_URL") or "https://api.deepseek.com"
+                base_url or os.getenv("DEEPSEEK_API_URL") or "https://api.deepseek.com"
             )
             return resolved_api_key, resolved_base_url
 
