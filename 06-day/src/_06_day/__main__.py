@@ -1,6 +1,4 @@
-from core.agent import Agent
-from core.llm import HelloAgentsLLM
-from core.message import Message
+from core import Agent, HelloAgentsLLM, Message
 
 
 class MyAgent(Agent):
