@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "google-search-results>=2.4.2",
     "openai>=3.69.1",
 ]
 
