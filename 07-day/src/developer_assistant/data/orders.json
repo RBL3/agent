@@ -1,0 +1,89 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD202612001",
+      "user_id": "U10001",
+      "status": "待发货",
+      "product": "机械键盘",
+      "amount": 299.0,
+      "create_time": "2026-12-20 10:00:00",
+      "shipping_address": "北京市朝阳区示例路 100 号",
+      "items": [
+        {
+          "product_id": "P1001",
+          "name": "机械键盘",
+          "quantity": 1,
+          "unit_price": 299.0
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612002",
+      "user_id": "U10001",
+      "status": "已发货",
+      "product": "无线鼠标",
+      "amount": 129.0,
+      "create_time": "2026-12-19 14:30:00",
+      "shipping_address": "北京市朝阳区示例路 100 号",
+      "items": [
+        {
+          "product_id": "P1002",
+          "name": "无线鼠标",
+          "quantity": 1,
+          "unit_price": 129.0
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612003",
+      "user_id": "U10002",
+      "status": "已完成",
+      "product": "显示器支架",
+      "amount": 189.0,
+      "create_time": "2026-12-15 09:20:00",
+      "shipping_address": "上海市浦东新区示例街 88 号",
+      "items": [
+        {
+          "product_id": "P1003",
+          "name": "显示器支架",
+          "quantity": 1,
+          "unit_price": 189.0
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612004",
+      "user_id": "U10003",
+      "status": "退款处理中",
+      "product": "USB-C 扩展坞",
+      "amount": 259.0,
+      "create_time": "2026-12-18 16:45:00",
+      "shipping_address": "杭州市西湖区示例路 20 号",
+      "items": [
+        {
+          "product_id": "P1004",
+          "name": "USB-C 扩展坞",
+          "quantity": 1,
+          "unit_price": 259.0
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612005",
+      "user_id": "U10002",
+      "status": "已发货",
+      "product": "蓝牙耳机",
+      "amount": 399.0,
+      "create_time": "2026-12-21 11:10:00",
+      "shipping_address": "上海市浦东新区示例街 88 号",
+      "items": [
+        {
+          "product_id": "P1005",
+          "name": "蓝牙耳机",
+          "quantity": 1,
+          "unit_price": 399.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "logistics": [
+    {
+      "order_id": "ORD202612001",
+      "status": "尚未发货",
+      "company": null,
+      "tracking_number": null,
+      "latest_update": "订单待商家发货，暂未生成物流单号",
+      "events": []
+    },
+    {
+      "order_id": "ORD202612002",
+      "status": "运输中",
+      "company": "顺丰速运",
+      "tracking_number": "SF1234567890",
+      "latest_update": "2026-12-22 18:30:00 快件已到达北京转运中心",
+      "events": [
+        {
+          "time": "2026-12-19 16:00:00",
+          "description": "商家已发货，快递员已揽收"
+        },
+        {
+          "time": "2026-12-20 02:15:00",
+          "description": "快件离开上海转运中心"
+        },
+        {
+          "time": "2026-12-22 18:30:00",
+          "description": "快件已到达北京转运中心"
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612003",
+      "status": "已签收",
+      "company": "中通快递",
+      "tracking_number": "ZT9876543210",
+      "latest_update": "2026-12-17 13:20:00 快件已由本人签收",
+      "events": [
+        {
+          "time": "2026-12-16 09:00:00",
+          "description": "商家已发货"
+        },
+        {
+          "time": "2026-12-16 21:40:00",
+          "description": "快件到达上海转运中心"
+        },
+        {
+          "time": "2026-12-17 13:20:00",
+          "description": "快件已由本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "ORD202612005",
+      "status": "运输中",
+      "company": "圆通速递",
+      "tracking_number": "YT20261200588",
+      "latest_update": "2026-12-22 20:10:00 快件正在派送途中",
+      "events": [
+        {
+          "time": "2026-12-21 15:00:00",
+          "description": "商家已发货"
+        },
+        {
+          "time": "2026-12-22 08:45:00",
+          "description": "快件到达上海浦东转运中心"
+        },
+        {
+          "time": "2026-12-22 20:10:00",
+          "description": "快件正在派送途中"
+        }
+      ]
+    }
+  ]
+}
