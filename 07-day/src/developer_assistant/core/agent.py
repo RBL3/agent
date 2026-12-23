@@ -1,16 +1,10 @@
 from abc import ABC, abstractmethod
 
-from .llm import AgentLLM
-
 
 class Agent(ABC):
     """agent"""
 
-    def __init__(self, llm: AgentLLM, system_prompt: str = ""):
-        if not llm:
-            print("无模型实例")
-            raise Exception("无模型实例")
-
+    def __init__(self):
         self._memory = []
 
     @abstractmethod

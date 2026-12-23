@@ -39,21 +39,21 @@ class AgentLLM:
 
         if self._provider == "deepseek":
             return {
-                "model_id": os.getenv("DEEPSEEK_MODEL_ID") or "deepseek-flash",
+                "model_id": os.getenv("DEEPSEEK_MODEL_ID"),
                 "base_url": os.getenv("DEEPSEEK_API_URL") or "https://api.deepseek.com",
                 "api_key": os.getenv("DEEPSEEK_API_KEY"),
             }
         elif self._provider == "modelscope":
-            {
-                "model_id": os.getenv("MODELSPACE_MODEL_ID") or "deepseek-flash",
+            return {
+                "model_id": os.getenv("MODELSPACE_MODEL_ID"),
                 "base_url": os.getenv("MODELSPACE_API_URL")
                 or "https://api-inference.modelscope.cn/v1/",
                 "api_key": os.getenv("MODELSPACE_API_KEY"),
             }
         else:
             return {
-                "model_id": os.getenv("GEMINI_MODEL_ID") or "deepseek-flash",
-                "base_url": os.getenv("GEMINI_BASE_URL") or "https://api.deepseek.com",
+                "model_id": os.getenv("GEMINI_MODEL_ID"),
+                "base_url": os.getenv("GEMINI_BASE_URL"),
                 "api_key": os.getenv("GEMINI_API_KEY"),
             }
 
