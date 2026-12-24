@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from ..tool import Tool, ToolParameter
 
@@ -28,6 +28,7 @@ class OrderQueryTool(Tool):
             raise
 
     def get_parameters(self):
+        print("@@@")
         return [
             ToolParameter(
                 name="input",

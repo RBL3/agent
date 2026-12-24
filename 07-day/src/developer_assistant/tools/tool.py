@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -11,6 +13,7 @@ class ToolParameter(BaseModel):
     type: str
     description: str
     required: bool = True
+    items: list[ToolParameter] | None = None
 
 
 class Tool(ABC):
@@ -34,41 +37,35 @@ class Tool(ABC):
         """获取工具参数定义"""
         pass
 
+    def to_openai_schema(self):
 
-class ToolRegistry:
-    """注册工具表"""
+        parameters = self.get_parameters()
+        print(f"### {parameters}")
 
-    def __init__(self):
-        self._tools: dict[str, Tool] = {}
+        properties = {}
+        required = []
 
-    def get_tool(self, name: str) -> Tool | None:
-        """获取Tool对象"""
-        return self._tools.get(name)
+        for param in parameters:
+            prop = {"type": param.type, "description": param.description}
 
-    def register_tool(self, tool: Tool):
-        """注册工具"""
-        name = tool.get_name()
-        self._tools[name] = tool
+            if param.type == "array" and not param.items:
+                prop["items"] = self.to_openai_schema(param.items)
 
-    def list_tools(self):
-        return list(self._tools.keys())
+            properties[param.name] = prop
 
-    def execute_tool(self, name: str, input_text: str):
-        if name in self._tools:
-            tool = self._tools[name]
-            tool.run({"input": input_text})
+            # 收集必需参数
+            if param.required:
+                required.append(param.name)
 
-    def get_tools_description(self) -> str:
-        """
-        获取所有可用工具的格式化描述字符串
-
-        Returns:
-            工具描述字符串，用于构建提示词
-        """
-        descriptions = []
-
-        # Tool对象描述
-        for tool in self._tools.values():
-            descriptions.append(f"- {tool.name}: {tool.description}")
-
-        return "\n".join(descriptions) if descriptions else "暂无可用工具"
+        return {
+            "type": "function",
+            "function": {
+                "name": self.name,
+                "description": self.description,
+                "parameters": {
+                    "type": "object",
+                    "properties": properties,
+                    "required": required,
+                },
+            },
+        }

@@ -1,9 +1,8 @@
-from pathlib import Path
-
+from .agent.function_call_agent import FunctionCallAgent
 from .agent.my_agent import MyAgent
 from .core import AgentLLM
+from .tools import ToolRegistry
 from .tools.builtin.order_query import OrderQueryTool
-from .tools.tool import ToolRegistry
 
 
 def main():
@@ -23,18 +22,19 @@ def main():
     #         break
     tool_registry = ToolRegistry()
     tool_registry.register_tool(OrderQueryTool())
-    agent = MyAgent(llm=llm, tool_registry=tool_registry)
+    # agent = MyAgent(llm=llm, tool_registry=tool_registry)
+    agent = FunctionCallAgent(llm=llm, tool_registry=tool_registry)
 
     while True:
         user_input = input("User: ")
         if user_input.lower() in ["exit", "quit"]:
             break
         response = agent.run(user_input)
-        print(response)
-    print(pow())
-    tool = OrderQueryTool()
-    o = tool.run(order_id="ORD202612001")
-    print(o)
+        print(f"🤖: {response.content}")
+    # print(pow())
+    # tool = OrderQueryTool()
+    # o = tool.run(order_id="ORD202612001")
+    # print(o)
 
 
 if __name__ == "__main__":

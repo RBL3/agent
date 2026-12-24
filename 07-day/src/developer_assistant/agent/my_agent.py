@@ -1,7 +1,7 @@
 import re
 
 from ..core import Agent, AgentLLM
-from ..tools.tool import ToolRegistry
+from ..tools import ToolRegistry
 
 prompt = """
 # 角色
